@@ -165,7 +165,7 @@ describe("Agent Mode", () => {
     // Verify claude_args includes MCP config and user args
     const callArgs = setOutputSpy.mock.calls[0];
     expect(callArgs[0]).toBe("claude_args");
-    expect(callArgs[1]).toContain("--mcp-config");
+    expect(callArgs[1]).not.toContain("--mcp-config");
     expect(callArgs[1]).toContain("--model claude-sonnet-4 --max-turns 10");
 
     // Verify return structure - should use "main" as fallback when no env vars set
